@@ -15,6 +15,9 @@ build/
 # Renderer output — ignore everything under output/ except the one retained sample
 output/*
 !output/feature-launch-realtime-collab/
+
+# Internal / work-in-progress examples (not shipped in the public repo)
+examples/rpod-*.yaml
 /tmp-*
 *.mp4
 !examples/**/*.mp4
