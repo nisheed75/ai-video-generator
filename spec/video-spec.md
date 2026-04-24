@@ -17,19 +17,19 @@ Authors write YAML. The loader validates against the Pydantic schema in [src/vid
 
 ```yaml
 spec_version: "0.1"
-id: "launch-skill-lifecycle"
-title: "Automating AI skill lifecycle: lab → beta → stable"
-audience: company          # internal | company | customers | public
+id: "feature-launch-realtime-collab"
+title: "Real-time collaboration is now live"
+audience: customers        # internal | company | customers | public
 tone: polished             # casual | polished | hype | technical
-duration_target_sec: 120   # renderer paces toward this
+duration_target_sec: 75    # renderer paces toward this
 narrator:
-  voice: "nova"            # OpenAI TTS voice id
+  voice: "nova"            # maps to en-US-AvaNeural on edge; see pipeline/voice.py
   style: "warm, confident, measured"
   wpm: 155                 # narration pace
+  provider: edge           # edge (default, free) | openai | elevenlabs
 brand:
   primary_color: "#1E40AF"
   accent_color: "#F59E0B"
-  logo_path: "assets/brand/logo.png"
   captions_font: "Inter"
 default_music:
   track: "uplifting-corporate"
@@ -171,8 +171,8 @@ interface VideoSpec {
   audience: "internal" | "company" | "customers" | "public";
   tone: "casual" | "polished" | "hype" | "technical";
   duration_target_sec: number;
-  narrator: { voice: string; style?: string; wpm?: number; provider?: "openai"|"elevenlabs" };
-  brand: { primary_color: string; accent_color: string; logo_path?: string; captions_font?: string };
+  narrator: { voice: string; style?: string; wpm?: number; provider?: "edge"|"openai"|"elevenlabs" };
+  brand: { primary_color: string; accent_color: string; captions_font?: string };
   default_music?: MusicCue;
   sharing: { publisher: "local" | "loom"; loom_workspace_id?: string; visibility?: "team"|"org"|"public" };
   segments: SegmentSpec[];
@@ -212,12 +212,12 @@ Each stage is a specialized module in `src/videogen/pipeline/`. Stages run seque
 4. **director.py** — Claude emits per-segment direction: camera motion, zoom cues, overlay timing, music density. Output is added to the segment as derived fields.
 5. **voice.py** — TTS each segment's `script` → per-segment WAV. Measures actual duration.
 6. **render.py** — per-segment MP4 clips. Visual renderer dispatches on `content.kind`; applies camera + overlays; muxes voice.
-7. **assemble.py** — concatenate clips with transitions, overlay music bed with ducking, burn captions.
-8. **publish.py** — save MP4+SRT to `output/`, optionally upload to Loom, return share info.
+7. **assemble.py** — concatenate clips with transitions, overlay music bed with ducking, emit `.srt` sidecar (captions are not burned into the video).
+8. **publish.py** — save MP4+SRT to `output/<spec.id>/`, optionally upload to Loom, return share info.
 
 ## Worked example
 
-See [examples/skill-lifecycle.yaml](../examples/skill-lifecycle.yaml). It walks the viewer through an automated skill lifecycle repo: lab branch → evaluators → alpha → telemetry certification → stable.
+See [examples/feature-launch.yaml](../examples/feature-launch.yaml) — a ~75s customer-facing launch for a real-time collaboration feature. Exercises the core kinds (title card, Slack artifact, split-view before/after, PR artifact, quote, chart, CTA with QR). Rendered output is checked in at [output/feature-launch-realtime-collab/final.mp4](../output/feature-launch-realtime-collab/final.mp4).
 
 ## Decisions (locked)
 
