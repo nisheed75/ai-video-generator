@@ -1,0 +1,15 @@
+{% extends "_base.html" %}
+{% block body %}
+<div style="width: 1400px;">
+  <div style="font-size: 240px; color: var(--accent); line-height: 0.6; font-family: Georgia, serif;">"</div>
+  <div style="font-size: 52px; line-height: 1.35; color: var(--fg); font-weight: 400; font-family: Georgia, serif; font-style: italic; margin-top: -40px;">{{ artifact.text }}</div>
+  <div style="margin-top: 48px; display: flex; align-items: center; gap: 20px;">
+    <div style="width: 64px; height: 4px; background: var(--accent);"></div>
+    <div>
+      <div style="font-size: 28px; font-weight: 700; color: var(--fg);">{{ artifact.author }}</div>
+      {% if artifact.author_title %}<div style="font-size: 22px; color: var(--fg-muted); margin-top: 4px;">{{ artifact.author_title }}</div>{% endif %}
+    </div>
+  </div>
+  {% if artifact.source %}<div style="margin-top: 28px; font-size: 20px; color: var(--fg-muted);">— {{ artifact.source }}</div>{% endif %}
+</div>
+{% endblock %}

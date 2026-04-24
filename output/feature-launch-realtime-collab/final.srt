@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:01,750
+Your team asked.
+
+2
+00:00:01,750 --> 00:00:03,500
+We shipped it.
+
+3
+00:00:03,500 --> 00:00:05,250
+Real-time collaboration is live — starting today, everyone
+
+4
+00:00:05,250 --> 00:00:07,000
+in your workspace sees changes as they happen.
+
+5
+00:00:07,000 --> 00:00:09,000
+This was the single most requested thing in
+
+6
+00:00:09,000 --> 00:00:11,000
+our feedback channel.
+
+7
+00:00:11,000 --> 00:00:13,000
+Hundreds of messages like this one, asking the
+
+8
+00:00:13,000 --> 00:00:15,000
+same question — when can we stop stepping
+
+9
+00:00:15,000 --> 00:00:17,000
+on each other's edits.
+
+10
+00:00:17,000 --> 00:00:19,333
+Here's what changed.
+
+11
+00:00:19,333 --> 00:00:21,667
+On the left, the old flow — save,
+
+12
+00:00:21,667 --> 00:00:24,000
+refresh, pray no one overwrote your work.
+
+13
+00:00:24,000 --> 00:00:26,333
+On the right, the new flow.
+
+14
+00:00:26,333 --> 00:00:28,667
+Four cursors, one document, zero conflicts.
+
+15
+00:00:28,667 --> 00:00:31,000
+That's it.
+
+16
+00:00:31,000 --> 00:00:33,400
+We ran this in closed beta for six
+
+17
+00:00:33,400 --> 00:00:35,800
+weeks.
+
+18
+00:00:35,800 --> 00:00:38,200
+Here's the adoption curve — usage doubled every
+
+19
+00:00:38,200 --> 00:00:40,600
+ten days, and the qualitative feedback was the
+
+20
+00:00:40,600 --> 00:00:43,000
+kind you frame on the wall.
+
+21
+00:00:43,000 --> 00:00:45,500
+This is what one of our beta customers
+
+22
+00:00:45,500 --> 00:00:48,000
+told us at the end of week two
+
+23
+00:00:48,000 --> 00:00:50,500
+— and then immediately put in writing so
+
+24
+00:00:50,500 --> 00:00:53,000
+we could quote her.
+
+25
+00:00:53,000 --> 00:00:55,400
+For your team — no more merge conflicts,
+
+26
+00:00:55,400 --> 00:00:57,800
+no more lost edits, no more wait-your-turn.
+
+27
+00:00:57,800 --> 00:01:00,200
+Everyone edits at the same time.
+
+28
+00:01:00,200 --> 00:01:02,600
+Everyone sees it happen.
+
+29
+00:01:02,600 --> 00:01:05,000
+Everyone ships faster.
+
+30
+00:01:05,000 --> 00:01:07,500
+Already rolled out to every workspace.
+
+31
+00:01:07,500 --> 00:01:10,000
+Just open any document and start editing —
+
+32
+00:01:10,000 --> 00:01:12,500
+your teammates will appear.
+
+33
+00:01:12,500 --> 00:01:15,000
+Link in the description to the release notes.

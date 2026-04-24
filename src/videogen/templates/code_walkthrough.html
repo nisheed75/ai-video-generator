@@ -1,0 +1,19 @@
+{% extends "_base.html" %}
+{% block head %}
+<style>
+  .code-wrap { width: 1500px; }
+  pre, code { font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size: 26px; line-height: 1.5; }
+  {{ pygments_css|safe }}
+</style>
+{% endblock %}
+{% block body %}
+<div class="code-wrap card" style="padding: 32px 40px; background: #0D1117; border-color: #30363D;">
+  <div style="display: flex; gap: 10px; margin-bottom: 24px; align-items: center;">
+    <div style="width: 14px; height: 14px; border-radius: 50%; background: #FF5F56;"></div>
+    <div style="width: 14px; height: 14px; border-radius: 50%; background: #FFBD2E;"></div>
+    <div style="width: 14px; height: 14px; border-radius: 50%; background: #27C93F;"></div>
+    <div style="margin-left: 16px; font-size: 20px; color: #7D8590;">{{ filename }}</div>
+  </div>
+  <div style="color: #E6EDF3;">{{ highlighted|safe }}</div>
+</div>
+{% endblock %}

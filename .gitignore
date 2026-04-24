@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.python-version
+
+# Build
+dist/
+build/
+*.egg
+
+# Renderer output — ignore everything under output/ except the one retained sample
+output/*
+!output/feature-launch-realtime-collab/
+/tmp-*
+*.mp4
+!examples/**/*.mp4
+!output/feature-launch-realtime-collab/**/*.mp4
+*.srt
+!examples/**/*.srt
+!output/feature-launch-realtime-collab/**/*.srt
+*.wav
+*.mp3
+!output/feature-launch-realtime-collab/**/*.mp3
+*.aiff
+*.png
+!src/videogen/templates/**
+!examples/**/*.png
+!assets/brand/**/*.png
+!output/feature-launch-realtime-collab/**/*.png
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+.claude/

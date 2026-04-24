@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "videogen"
+version = "0.1.0"
+description = "Generate engaging product-launch videos from a declarative YAML spec"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Nisheed Rama" }]
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "playwright>=1.44",
+    "pygments>=2.17",
+    "segno>=1.6",                   # QR
+    "pillow>=10.2",
+    "matplotlib>=3.8",
+    "moviepy>=2.0.0",
+    "edge-tts>=7.0",            # free TTS, default provider
+    "imageio-ffmpeg>=0.4",       # bundled ffmpeg fallback
+]
+
+[project.optional-dependencies]
+tts-openai    = ["openai>=1.30"]
+tts-eleven    = ["elevenlabs>=1.3"]
+refine        = ["anthropic>=0.34"]
+loom          = ["httpx>=0.27"]
+all = [
+    "openai>=1.30",
+    "elevenlabs>=1.3",
+    "anthropic>=0.34",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+videogen = "videogen.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/videogen"]

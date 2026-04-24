@@ -1,0 +1,164 @@
+spec_version: "0.1"
+id: feature-launch-realtime-collab
+title: "Real-time collaboration is now live"
+audience: customers
+tone: polished
+duration_target_sec: 75
+
+narrator:
+  voice: nova
+  style: "warm, assured, excited but not breathless — you're delivering good news"
+  wpm: 160
+  provider: edge
+
+brand:
+  primary_color: "#0EA5E9"      # sky-500
+  accent_color:  "#F97316"      # orange-500
+  background_color: "#0B1220"
+  captions_font: "Inter"
+
+default_music:
+  track: uplifting-corporate
+
+sharing:
+  publisher: local
+
+tags: [launch, collaboration, customer-facing]
+
+segments:
+
+  - id: hook
+    tag: HOOK
+    kind: title_card
+    duration_sec: 7
+    script: >
+      Your team asked. We shipped it. Real-time collaboration is live — starting today, everyone
+      in your workspace sees changes as they happen.
+    content:
+      kind: title_card
+      eyebrow: "Now shipping"
+      headline: "Real-time, together."
+      subhead: "Live cursors, live comments, live merge-free editing — starting today for every workspace."
+    camera: { motion: push_in, intensity: subtle }
+    transition_out: fade
+
+  # The "someone is asking for this" proof
+  - id: context-slack
+    tag: CONTEXT
+    kind: artifact_showcase
+    duration_sec: 10
+    script: >
+      This was the single most requested thing in our feedback channel. Hundreds of messages like this one,
+      asking the same question — when can we stop stepping on each other's edits.
+    content:
+      kind: artifact_showcase
+      artifact:
+        type: slack_message
+        channel: "#customer-feedback"
+        author: Priya Shah
+        avatar: "👩‍💼"
+        ts: "last Tuesday"
+        text: |
+          +1 from the growth team — we have four people editing the Q2 brief simultaneously and it's chaos.
+          We'd literally switch tools tomorrow if you had live cursors.
+        reactions:
+          - { emoji: "💯", count: 34 }
+          - { emoji: "🙏", count: 22 }
+    overlays:
+      - type: lower_third
+        at_sec: 1
+        duration_sec: 7
+        payload: { title: "The ask", subtitle: "most-requested feedback, six quarters running" }
+    transition_out: fade
+
+  # The feature itself — a split comparison
+  - id: demo-before-after
+    tag: DEMO
+    kind: split_view
+    duration_sec: 14
+    script: >
+      Here's what changed. On the left, the old flow — save, refresh, pray no one overwrote your work.
+      On the right, the new flow. Four cursors, one document, zero conflicts. That's it.
+    content:
+      kind: split_view
+      ratio: 0.5
+      left:
+        kind: title_card
+        eyebrow: "Before"
+        headline: "Save. Refresh. Pray."
+        subhead: "Every edit was a gamble against a teammate's save."
+      right:
+        kind: title_card
+        eyebrow: "After"
+        headline: "Just edit."
+        subhead: "Live cursors, live presence, live merges — no refresh button in sight."
+    overlays:
+      - type: lower_third
+        at_sec: 1
+        duration_sec: 6
+        payload: { title: "Before → After", subtitle: "the same task, on two sides of the ship date" }
+    transition_out: cut
+
+  # The proof — adoption metric preview
+  - id: proof-beta
+    tag: PROOF
+    kind: chart
+    duration_sec: 12
+    script: >
+      We ran this in closed beta for six weeks. Here's the adoption curve — usage doubled every
+      ten days, and the qualitative feedback was the kind you frame on the wall.
+    content:
+      kind: chart
+      chart_type: line
+      data_path: data/collab-adoption.csv
+      title: "Real-time collab — beta adoption (6 weeks)"
+    transition_out: fade
+
+  # The customer voice
+  - id: proof-quote
+    tag: PROOF
+    kind: artifact_showcase
+    duration_sec: 10
+    script: >
+      This is what one of our beta customers told us at the end of week two — and then immediately
+      put in writing so we could quote her.
+    content:
+      kind: artifact_showcase
+      artifact:
+        type: quote
+        author: Mei Tanaka
+        author_title: "Head of Content, Lumina Labs"
+        text: "We stopped scheduling editing sessions. We just all opened the doc at the same time. That's the whole review."
+        source: "beta feedback call, Sprint 3"
+    transition_out: fade
+
+  # The benefit (what changes for *you*)
+  - id: benefit
+    tag: BENEFIT
+    kind: title_card
+    duration_sec: 12
+    script: >
+      For your team — no more merge conflicts, no more lost edits, no more wait-your-turn. Everyone
+      edits at the same time. Everyone sees it happen. Everyone ships faster.
+    content:
+      kind: title_card
+      eyebrow: "What this means for your team"
+      headline: "No queues. No conflicts."
+      subhead: "Live cursors · presence indicators · conflict-free merge · full revision history"
+    camera: { motion: ken_burns, intensity: subtle }
+    transition_out: fade
+
+  - id: cta
+    tag: CTA
+    kind: cta
+    duration_sec: 10
+    script: >
+      Already rolled out to every workspace. Just open any document and start editing — your teammates
+      will appear. Link in the description to the release notes.
+    content:
+      kind: cta
+      headline: "Already in your workspace."
+      button_text: "Open release notes"
+      url: "https://webflow.com/releases/realtime-collab"
+      qr: true
+    transition_out: cut

@@ -1,0 +1,21 @@
+{% extends "_base.html" %}
+{% block body %}
+<div style="width: 1400px; text-align: center;">
+  <div class="headline" style="font-size: 96px;">{{ content.headline }}</div>
+  <div style="margin-top: 72px; display: flex; gap: 32px; align-items: center; justify-content: center;">
+    {% if content.button_text %}
+    <div style="padding: 28px 56px; background: var(--accent); color: #111; border-radius: 16px; font-size: 36px; font-weight: 800; box-shadow: 0 16px 32px rgba(245, 158, 11, 0.3);">
+      {{ content.button_text }} →
+    </div>
+    {% endif %}
+    {% if qr_svg %}
+    <div style="padding: 16px; background: white; border-radius: 16px; display: inline-block;">
+      {{ qr_svg|safe }}
+    </div>
+    {% endif %}
+  </div>
+  {% if content.url %}
+  <div class="mono" style="margin-top: 48px; font-size: 28px; color: var(--fg-muted);">{{ content.url }}</div>
+  {% endif %}
+</div>
+{% endblock %}
